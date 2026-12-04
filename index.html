@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday Surprise — Pretty Girl</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #f7a9c8;
+    --deep: #a94e75;
+    --soft: #fff0f6;
+    --ink: #75465b;
+    --cream: #fffafc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #ffeaf3;
+    color: var(--ink);
+    font-family: Quicksand, sans-serif;
+    overflow-x: hidden;
+}
+
+body:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 20%, #fff7fb 0 8%, transparent 30%),
+        radial-gradient(circle at 85% 70%, #f8c5d9 0 5%, transparent 28%),
+        linear-gradient(135deg, #ffe7f1, #fff3f8 50%, #fbd7e6);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+}
+
+.script {
+    font-family: "Great Vibes", cursive;
+    color: #a45478;
+    font-weight: 400;
+}
+
+.serif {
+    font-family: "DM Serif Display", serif;
+}
+
+section {
+    position: relative;
+    padding: 85px 20px;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.wrap {
+    width: min(980px, 100%);
+    margin: auto;
+    text-align: center;
+}
+
+.eyebrow {
+    font-size: .75rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #b66c8b;
+    font-weight: 700;
+}
+
+h1, h2, p {
+    margin-top: 0;
+}
+
+h2 {
+    font-size: clamp(2.7rem, 7vw, 5rem);
+    margin: 8px 0 18px;
+    line-height: 1.05;
+}
+
+.lead {
+    max-width: 590px;
+    margin: 0 auto 28px;
+    line-height: 1.9;
+    font-size: .98rem;
+}
+
+.decor {
+    position: absolute;
+    opacity: .65;
+    pointer-events: none;
+    font-size: clamp(22px, 4vw, 44px);
+    animation: float 5s ease-in-out infinite;
+}
+
+.d1 { top: 12%; left: 8%; }
+.d2 { right: 8%; top: 22%; animation-delay: 1s; }
+.d3 { bottom: 12%; left: 15%; animation-delay: 2s; }
+.d4 { bottom: 15%; right: 13%; animation-delay: .5s; }
+
+@keyframes float {
+    50% {
+        transform: translateY(-15px) rotate(8deg);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* OPENING */
+
+#opening {
+    min-height: 100svh;
+    text-align: center;
+}
+
+.intro {
+    animation: rise 1.2s both;
+}
+
+.intro h1 {
+    font-size: clamp(3rem, 9vw, 6.8rem);
+    line-height: .9;
+    margin: 18px 0 12px;
+}
+
+.gift {
+    font-size: clamp(90px, 17vw, 150px);
+    display: block;
+    filter: drop-shadow(0 18px 12px #bd779755);
+    animation: pulse 2s infinite;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gift:hover {
+    transform: translateY(-8px) rotate(-5deg);
+}
+
+.tap {
+    display: inline-block;
+    border: 1px solid #d78eae;
+    border-radius: 40px;
+    padding: 11px 25px;
+    color: #a65379;
+    background: #fff9fc;
+    box-shadow: 0 8px 25px #d48eaa33;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.hint {
+    font-size: .8rem;
+    margin-top: 12px;
+    color: #b16b89;
+}
+
+/* MAIN */
+
+#main {
+    display: none;
+}
+
+.calendar-card {
+    width: min(330px, 90vw);
+    margin: 25px auto;
+    background: #e96f9f;
+    color: white;
+    border-radius: 24px;
+    padding: 23px 25px;
+    box-shadow: 0 18px 35px #c86d9550;
+    transform: rotate(-2deg);
+}
+
+.month {
+    font-family: "DM Serif Display";
+    font-size: 1.8rem;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+    font-size: .8rem;
+}
+
+.days span {
+    padding: 5px 0;
+}
+
+.today {
+    background: #fff;
+    color: #c34f81;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+/* SPOTIFY */
+
+.spotify-wrap {
+    width: min(420px, 100%);
+    margin: 22px auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px #9c567233;
+}
+
+.spotify-fallback {
+    width: min(420px, 100%);
+    margin: 12px auto 0;
+    padding: 15px 16px;
+    background: #fff8fb;
+    border: 1px solid #f1c6d8;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px #9c56721a;
+}
+
+.spotify-note {
+    display: block;
+    font-size: .82rem;
+    line-height: 1.6;
+    color: #9d627c;
+    margin-bottom: 11px;
+}
+
+.spotify-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 20px;
+    border-radius: 30px;
+    background: #1DB954;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.spotify-link:hover {
+    background: #169c46;
+    color: #fff;
+}
+
+/* PROFILE */
+
+.profile-section {
+    background: linear-gradient(135deg, #f8dce8aa, #fff8fbcc);
+}
+
+.profile-card {
+    max-width: 570px;
+    margin: auto;
+    padding: 34px 20px 28px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff7fb 0 14px,
+        #fbe5ef 14px 28px
+    );
+    border: 1px solid #f5c5d9;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px #c27b9930;
+}
+
+.heart-frame {
+    width: min(270px, 70vw);
+    aspect-ratio: 1;
+    margin: 20px auto;
+    clip-path: path(
+        "M 135 245 C 110 220 5 155 10 78 C 15 10 100 0 135 55 C 170 0 255 10 260 78 C 265 155 160 220 135 245 Z"
+    );
+    background: linear-gradient(145deg, #e8a4bd, #fff1f7);
+    padding: 9px;
+    filter: drop-shadow(0 12px 8px #a34d7433);
+}
+
+.heart-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inherit;
+}
+
+.ribbon {
+    font-size: 2rem;
+}
+
+.profile-card .script {
+    font-size: 3rem;
+}
+
+/* LETTER */
+
+.paper {
+    width: min(610px, 95%);
+    margin: 20px auto;
+    background: #fffaf9;
+    padding: 42px 36px;
+    border: 1px solid #edc4d2;
+    box-shadow: 0 18px 45px #bd779933;
+    position: relative;
+    line-height: 1.9;
+    text-align: center;
+}
+
+.paper:before,
+.paper:after {
+    content: "✿";
+    position: absolute;
+    color: #e99ab8;
+    font-size: 2rem;
+}
+
+.paper:before {
+    top: 8px;
+    left: 14px;
+}
+
+.paper:after {
+    bottom: 8px;
+    right: 14px;
+}
+
+.envelope {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.paper p {
+    font-family: "DM Serif Display", serif;
+    font-size: 1.08rem;
+}
+
+/* GALLERY */
+
+#gallery {
+    background: repeating-linear-gradient(
+        90deg,
+        #fffafd 0 38px,
+        #f8c5d9 39px 41px,
+        #fffafd 42px 78px
+    );
+}
+
+.gallery-title {
+    display: inline-block;
+    background: #fff;
+    border: 2px solid #bd8b72;
+    border-radius: 20px;
+    padding: 17px 28px;
+    box-shadow: 0 8px 0 #e9c6d4;
+    margin-bottom: 35px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 760px;
+    margin: auto;
+}
+
+.photo {
+    background: white;
+    padding: 9px 9px 28px;
+    box-shadow: 0 10px 22px #a45d7830;
+    transform: rotate(var(--r));
+    transition: .3s;
+}
+
+.photo:hover {
+    transform: rotate(0) translateY(-8px) scale(1.04);
+    z-index: 2;
+}
+
+.photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    border-radius: 3px;
+}
+
+.photo span {
+    display: block;
+    font-family: "Great Vibes";
+    font-size: 1.4rem;
+    margin-top: 8px;
+    color: #a75c7d;
+}
+
+/* MESSAGE */
+
+.message-card {
+    max-width: 540px;
+    background: #fffdfd;
+    border-radius: 24px;
+    padding: 35px;
+    margin: 20px auto;
+    box-shadow: 0 18px 45px #c27b9930;
+    line-height: 1.9;
+    text-align: left;
+    border: 1px solid #f2cbd9;
+}
+
+.message-card .script {
+    text-align: center;
+    font-size: 3rem;
+    display: block;
+}
+
+/* CLOSING */
+
+.closing-card {
+    max-width: 580px;
+    margin: auto;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #fff, #fce5ef);
+    border: 1px solid #eab6cb;
+    border-radius: 45% 45% 28px 28px;
+    box-shadow: 0 20px 45px #bd779933;
+}
+
+.closing-card img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid white;
+    box-shadow: 0 8px 25px #bd779944;
+}
+
+.closing-card h2 {
+    font-size: 4rem;
+    margin: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: #a96b86;
+    font-size: .75rem;
+}
+
+#main section {
+    animation: rise .9s both;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    section {
+        padding: 65px 16px;
+        min-height: auto;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .paper {
+        padding: 34px 22px;
+    }
+
+    .profile-card {
+        padding: 25px 12px;
+    }
+
+    .calendar-card {
+        padding: 20px;
+    }
+
+    .decor {
+        opacity: .4;
+    }
+
+    .closing-card h2 {
+        font-size: 2.8rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<section id="opening">
+
+    <span class="decor d1">🌸</span>
+    <span class="decor d2">♡</span>
+    <span class="decor d3">✿</span>
+    <span class="decor d4">🦋</span>
+
+    <div class="intro">
+
+        <div class="eyebrow">a little surprise for you</div>
+
+        <h1 class="script">
+            Happy Birthday<br>
+            <span style="font-size:.68em">Pretty Girl</span>
+        </h1>
+
+        <div class="gift" id="openGift"
+             role="button" aria-label="Open birthday gift">
+            🎁
+        </div>
+
+        <button class="tap" onclick="openSurprise()">
+            Tap to open
+        </button>
+
+        <div class="hint">made with love, just for you ♡</div>
+
+    </div>
+</section>
+
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+    <!-- BIRTHDAY -->
+    <section id="birthday">
+
+        <span class="decor d1">🌷</span>
+        <span class="decor d2">✨</span>
+
+        <div class="wrap">
+
+            <div class="eyebrow">today is all about you</div>
+
+            <h2 class="script">December's Day</h2>
+
+            <p class="lead">
+                Hari yang spesial untuk seseorang yang juga spesial.
+                Semoga hari ini dipenuhi hal-hal indah, tawa, dan cinta.
+            </p>
+
+            <div class="calendar-card">
+
+                <div class="month">December ♡</div>
+
+                <div class="days">
+                    <span>S</span><span>M</span><span>T</span>
+                    <span>W</span><span>T</span><span>F</span>
+                    <span>S</span>
+
+                    <span></span><span></span><span>1</span>
+                    <span>2</span><span>3</span><span>4</span>
+                    <span class="today">5</span>
+
+                    <span>6</span><span>7</span><span>8</span>
+                    <span>9</span><span>10</span><span>11</span>
+                    <span>12</span>
+
+                    <span>13</span><span>14</span><span>15</span>
+                    <span>16</span><span>17</span><span>18</span>
+                    <span>19</span>
+
+                    <span>20</span><span>21</span><span>22</span>
+                    <span>23</span><span>24</span><span>25</span>
+                    <span>26</span>
+
+                    <span>27</span><span>28</span><span>29</span>
+                    <span>30</span><span>31</span>
+                </div>
+
+            </div>
+
+            <div class="eyebrow">nyalakan musiknya dulu yuk!</div>
+
+            <div class="spotify-wrap">
+    <iframe
+        id="spotifyPlayer"
+        style="border-radius:16px;display:block"
+        src="https://open.spotify.com/embed/search/CANDYRELLA%20Paul%20Partohap"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="eager"
+        title="Spotify — CANDYRELLA Paul Partohap">
+    </iframe>
+</div>
+
+            <div class="spotify-fallback">
+
+                <span class="spotify-note">
+                    Kalau pemutar tidak tampil, kamu tetap bisa
+                    mendengarkan lagunya lewat Spotify 💗
+                </span>
+
+                <a class="spotify-link"
+   href="https://open.spotify.com/search/CANDYRELLA%20Paul%20Partohap"
+   target="_blank"
+   rel="noopener">
+    ♫ Putar CANDYRELLA di Spotify
+</a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PROFILE -->
+    <section class="profile-section" id="pretty">
+
+        <span class="decor d1">🌼</span>
+        <span class="decor d2">⭐</span>
+
+        <div class="wrap">
+
+            <div class="profile-card">
+
+                <div class="script">Pretty Girl</div>
+
+                <div class="heart-frame">
+                    <img src="1.jpeg" alt="Foto spesial">
+                </div>
+
+                <div class="ribbon">🎀</div>
+
+                <p class="lead">
+                    Today is your day. Semoga hari ini dipenuhi
+                    senyum, hal-hal baik, dan kenangan yang
+                    selalu ingin kamu simpan.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LETTER -->
+    <section id="letter">
+
+        <span class="decor d1">🐻</span>
+        <span class="decor d2">🌸</span>
+
+        <div class="wrap">
+
+            <div class="eyebrow">a letter from my heart</div>
+
+            <h2 class="script">Letter for you</h2>
+
+            <div class="paper">
+
+                <span class="envelope">💌</span>
+
+                <p>
+                    <strong>Happy Birthday, Beautiful Girl!</strong>
+                </p>
+
+                <p>
+                    Terima kasih karena sudah menjadi seseorang
+                    yang membawa banyak hal baik untuk orang-orang
+                    di sekitarmu. Semoga hari ini penuh dengan
+                    kebahagiaan, cinta, dan kejutan manis yang
+                    bikin kamu terus tersenyum.
+                </p>
+
+                <p>
+                    Semoga semua harapanmu satu per satu menjadi
+                    nyata. Jangan pernah berhenti menjadi dirimu
+                    yang luar biasa. You deserve all the happiness
+                    in the world.
+                </p>
+
+                <p style="font-family:'Great Vibes';font-size:2rem;color:#b66b8c">
+                    With love ♡
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- GALLERY -->
+    <section id="gallery">
+
+        <div class="wrap">
+
+            <div class="gallery-title">
+
+                <div style="font-size:1.8rem">🐻</div>
+
+                <strong>
+                    Kumpulan foto my<br>
+                    beautiful girl
+                </strong>
+
+            </div>
+
+            <div class="gallery">
+
+                <div class="photo" style="--r:-3deg">
+                    <img src="1.jpeg" alt="Foto 1">
+                    <span>sweet memory</span>
+                </div>
+
+                <div class="photo" style="--r:2deg">
+                    <img src="2.jpeg" alt="Foto 2">
+                    <span>pretty smile</span>
+                </div>
+
+                <div class="photo" style="--r:3deg">
+                    <img src="3.jpeg" alt="Foto 3">
+                    <span>lovely you</span>
+                </div>
+
+                <div class="photo" style="--r:-2deg">
+                    <img src="4.jpeg" alt="Foto 4">
+                    <span>beautiful soul</span>
+                </div>
+
+                <div class="photo" style="--r:2deg">
+                    <img src="5.jpeg" alt="Foto 5">
+                    <span>favorite day</span>
+                </div>
+
+                <div class="photo" style="--r:-3deg">
+                    <img src="6.jpeg" alt="Foto 6">
+                    <span>always shine</span>
+                </div>
+
+                <div class="photo" style="--r:2deg">
+                    <img src="7.jpeg" alt="Foto 7">
+                    <span>precious moment</span>
+                </div>
+
+                <div class="photo" style="--r:-2deg">
+                    <img src="8.jpeg" alt="Foto 8">
+                    <span>my favorite</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MESSAGE -->
+    <section id="just">
+
+        <span class="decor d1">🍰</span>
+        <span class="decor d2">🦋</span>
+
+        <div class="wrap">
+
+            <h2 class="script">Just for you</h2>
+
+            <div class="message-card">
+
+                <span class="script">A little wish ♡</span>
+
+                Kalau ada satu hal yang pengen aku sampaikan
+                hari ini, itu cuma... semoga kamu selalu
+                dikelilingi orang-orang yang tulus, hal-hal
+                yang baik, dan momen-momen sederhana yang bikin
+                hati kamu tenang. Jangan pernah jadi sempurna
+                buat jadi seseorang yang berarti, karena menjadi
+                diri sendiri aja sudah lebih dari cukup.
+
+                <p style="text-align:center;margin:24px 0 0">
+                    Wishing you endless happiness,<br>
+                    beautiful memories, and all the good things
+                    life has to offer.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CLOSING -->
+    <section id="closing">
+
+        <span class="decor d1">🌹</span>
+        <span class="decor d2">♡</span>
+
+        <div class="wrap">
+
+            <div class="closing-card">
+
+                <div class="script" style="font-size:3.5rem">
+                    Closing
+                </div>
+
+                <img src="8.jpeg" alt="Birthday girl">
+
+                <h2 class="script">
+                    That's all for this little surprise
+                </h2>
+
+                <p class="lead">
+                    Semoga kebahagiaan kecil ini bisa menemani
+                    harimu. Tetap jadi pribadi yang hangat,
+                    kuat, dan penuh cahaya. Happy birthday,
+                    pretty girl! ♡
+                </p>
+
+                <div style="font-size:2rem">
+                    🌷 🎀 🌷
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Made with ♡ especially for you
+    </footer>
+
+</div>
+
+
+<script>
+
+// Fungsi membuka hadiah
+function openSurprise() {
+
+    const gift = document.getElementById("openGift");
+
+    gift.style.transform = "scale(1.35) rotate(12deg)";
+    gift.style.opacity = "0";
+
+    setTimeout(() => {
+
+        document.getElementById("opening").style.display = "none";
+
+        document.getElementById("main").style.display = "block";
+
+        window.scrollTo(0, 0);
+
+    }, 450);
+
+}
+
+// Klik pada hadiah
+document.getElementById("openGift").addEventListener(
+    "click",
+    openSurprise
+);
+
+</script>
+
+</body>
+</html>
