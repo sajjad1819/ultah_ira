@@ -1,626 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Birthday Surprise — Pretty Girl</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root {
-    --pink: #f7a9c8;
-    --deep: #a94e75;
-    --soft: #fff0f6;
-    --ink: #75465b;
-    --cream: #fffafc;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: #ffeaf3;
-    color: var(--ink);
-    font-family: Quicksand, sans-serif;
-    overflow-x: hidden;
-}
-
-body:before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background:
-        radial-gradient(circle at 15% 20%, #fff7fb 0 8%, transparent 30%),
-        radial-gradient(circle at 85% 70%, #f8c5d9 0 5%, transparent 28%),
-        linear-gradient(135deg, #ffe7f1, #fff3f8 50%, #fbd7e6);
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-    border: 0;
-}
-
-.script {
-    font-family: "Great Vibes", cursive;
-    color: #a45478;
-    font-weight: 400;
-}
-
-.serif {
-    font-family: "DM Serif Display", serif;
-}
-
-section {
-    position: relative;
-    padding: 85px 20px;
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.wrap {
-    width: min(980px, 100%);
-    margin: auto;
-    text-align: center;
-}
-
-.eyebrow {
-    font-size: .75rem;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: #b66c8b;
-    font-weight: 700;
-}
-
-h1, h2, p {
-    margin-top: 0;
-}
-
-h2 {
-    font-size: clamp(2.7rem, 7vw, 5rem);
-    margin: 8px 0 18px;
-    line-height: 1.05;
-}
-
-.lead {
-    max-width: 590px;
-    margin: 0 auto 28px;
-    line-height: 1.9;
-    font-size: .98rem;
-}
-
-.decor {
-    position: absolute;
-    opacity: .65;
-    pointer-events: none;
-    font-size: clamp(22px, 4vw, 44px);
-    animation: float 5s ease-in-out infinite;
-}
-
-.d1 { top: 12%; left: 8%; }
-.d2 { right: 8%; top: 22%; animation-delay: 1s; }
-.d3 { bottom: 12%; left: 15%; animation-delay: 2s; }
-.d4 { bottom: 15%; right: 13%; animation-delay: .5s; }
-
-@keyframes float {
-    50% {
-        transform: translateY(-15px) rotate(8deg);
-    }
-}
-
-@keyframes pulse {
-    50% {
-        transform: scale(1.06);
-    }
-}
-
-@keyframes rise {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* OPENING */
-
-#opening {
-    min-height: 100svh;
-    text-align: center;
-}
-
-.intro {
-    animation: rise 1.2s both;
-}
-
-.intro h1 {
-    font-size: clamp(3rem, 9vw, 6.8rem);
-    line-height: .9;
-    margin: 18px 0 12px;
-}
-
-.gift {
-    font-size: clamp(90px, 17vw, 150px);
-    display: block;
-    filter: drop-shadow(0 18px 12px #bd779755);
-    animation: pulse 2s infinite;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.gift:hover {
-    transform: translateY(-8px) rotate(-5deg);
-}
-
-.tap {
-    display: inline-block;
-    border: 1px solid #d78eae;
-    border-radius: 40px;
-    padding: 11px 25px;
-    color: #a65379;
-    background: #fff9fc;
-    box-shadow: 0 8px 25px #d48eaa33;
-    margin-top: 12px;
-    font-weight: 700;
-}
-
-.hint {
-    font-size: .8rem;
-    margin-top: 12px;
-    color: #b16b89;
-}
-
-/* MAIN */
-
-#main {
-    display: none;
-}
-
-.calendar-card {
-    width: min(330px, 90vw);
-    margin: 25px auto;
-    background: #e96f9f;
-    color: white;
-    border-radius: 24px;
-    padding: 23px 25px;
-    box-shadow: 0 18px 35px #c86d9550;
-    transform: rotate(-2deg);
-}
-
-.month {
-    font-family: "DM Serif Display";
-    font-size: 1.8rem;
-}
-
-.days {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 10px;
-    margin-top: 15px;
-    font-size: .8rem;
-}
-
-.days span {
-    padding: 5px 0;
-}
-
-.today {
-    background: #fff;
-    color: #c34f81;
-    border-radius: 50%;
-    font-weight: 700;
-}
-
-/* SPOTIFY */
-
-.spotify-wrap {
-    width: min(420px, 100%);
-    margin: 22px auto 0;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 12px 28px #9c567233;
-    background: #fff;
-    min-height: 152px;
-}
-
-.spotify-wrap iframe {
-    display: block;
-    border: none;
-    width: 100%;
-}
-
-.spotify-fallback {
-    width: min(420px, 100%);
-    margin: 12px auto 0;
-    padding: 15px 16px;
-    background: #fff8fb;
-    border: 1px solid #f1c6d8;
-    border-radius: 16px;
-    box-shadow: 0 8px 20px #9c56721a;
-}
-
-.spotify-note {
-    display: block;
-    font-size: .82rem;
-    line-height: 1.6;
-    color: #9d627c;
-    margin-bottom: 11px;
-}
-
-.spotify-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 11px 20px;
-    border-radius: 30px;
-    background: #1DB954;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: .9rem;
-}
-
-.spotify-link:hover {
-    background: #169c46;
-    color: #fff;
-}
-
-/* PROFILE */
-
-.profile-section {
-    background: linear-gradient(135deg, #f8dce8aa, #fff8fbcc);
-}
-
-.profile-card {
-    max-width: 570px;
-    margin: auto;
-    padding: 34px 20px 28px;
-    background: repeating-linear-gradient(
-        45deg,
-        #fff7fb 0 14px,
-        #fbe5ef 14px 28px
-    );
-    border: 1px solid #f5c5d9;
-    border-radius: 28px;
-    box-shadow: 0 20px 50px #c27b9930;
-}
-
-.heart-frame {
-    width: min(270px, 70vw);
-    aspect-ratio: 1;
-    margin: 20px auto;
-    clip-path: path(
-        "M 135 245 C 110 220 5 155 10 78 C 15 10 100 0 135 55 C 170 0 255 10 260 78 C 265 155 160 220 135 245 Z"
-    );
-    background: linear-gradient(145deg, #e8a4bd, #fff1f7);
-    padding: 9px;
-    filter: drop-shadow(0 12px 8px #a34d7433);
-}
-
-.heart-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    clip-path: inherit;
-}
-
-.ribbon {
-    font-size: 2rem;
-}
-
-.profile-card .script {
-    font-size: 3rem;
-}
-
-/* LETTER */
-
-.paper {
-    width: min(610px, 95%);
-    margin: 20px auto;
-    background: #fffaf9;
-    padding: 42px 36px;
-    border: 1px solid #edc4d2;
-    box-shadow: 0 18px 45px #bd779933;
-    position: relative;
-    line-height: 1.9;
-    text-align: center;
-}
-
-.paper:before,
-.paper:after {
-    content: "✿";
-    position: absolute;
-    color: #e99ab8;
-    font-size: 2rem;
-}
-
-.paper:before {
-    top: 8px;
-    left: 14px;
-}
-
-.paper:after {
-    bottom: 8px;
-    right: 14px;
-}
-
-.envelope {
-    font-size: 4rem;
-    display: block;
-    margin-bottom: 8px;
-}
-
-.paper p {
-    font-family: "DM Serif Display", serif;
-    font-size: 1.08rem;
-}
-
-/* GALLERY */
-
-#gallery {
-    background: repeating-linear-gradient(
-        90deg,
-        #fffafd 0 38px,
-        #f8c5d9 39px 41px,
-        #fffafd 42px 78px
-    );
-}
-
-.gallery-title {
-    display: inline-block;
-    background: #fff;
-    border: 2px solid #bd8b72;
-    border-radius: 20px;
-    padding: 17px 28px;
-    box-shadow: 0 8px 0 #e9c6d4;
-    margin-bottom: 35px;
-}
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    max-width: 760px;
-    margin: auto;
-}
-
-.photo {
-    background: white;
-    padding: 9px 9px 28px;
-    box-shadow: 0 10px 22px #a45d7830;
-    transform: rotate(var(--r));
-    transition: .3s;
-}
-
-.photo:hover {
-    transform: rotate(0) translateY(-8px) scale(1.04);
-    z-index: 2;
-}
-
-.photo img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    display: block;
-    border-radius: 3px;
-}
-
-.photo span {
-    display: block;
-    font-family: "Great Vibes";
-    font-size: 1.4rem;
-    margin-top: 8px;
-    color: #a75c7d;
-}
-
-/* MESSAGE */
-
-.message-card {
-    max-width: 540px;
-    background: #fffdfd;
-    border-radius: 24px;
-    padding: 35px;
-    margin: 20px auto;
-    box-shadow: 0 18px 45px #c27b9930;
-    line-height: 1.9;
-    text-align: left;
-    border: 1px solid #f2cbd9;
-}
-
-.message-card .script {
-    text-align: center;
-    font-size: 3rem;
-    display: block;
-}
-
-/* CLOSING */
-
-.closing-card {
-    max-width: 580px;
-    margin: auto;
-    padding: 35px 25px;
-    background: linear-gradient(145deg, #fff, #fce5ef);
-    border: 1px solid #eab6cb;
-    border-radius: 45% 45% 28px 28px;
-    box-shadow: 0 20px 45px #bd779933;
-}
-
-.closing-card img {
-    width: 180px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 8px solid white;
-    box-shadow: 0 8px 25px #bd779944;
-}
-
-.closing-card h2 {
-    font-size: 4rem;
-    margin: 12px;
-}
-
-footer {
-    text-align: center;
-    padding: 24px;
-    color: #a96b86;
-    font-size: .75rem;
-}
-
-#main section {
-    animation: rise .9s both;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 650px) {
-    section {
-        padding: 65px 16px;
-        min-height: auto;
-    }
-
-    #opening {
-        min-height: 100svh;
-    }
-
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .paper {
-        padding: 34px 22px;
-    }
-
-    .profile-card {
-        padding: 25px 12px;
-    }
-
-    .calendar-card {
-        padding: 20px;
-    }
-
-    .decor {
-        opacity: .4;
-    }
-
-    .closing-card h2 {
-        font-size: 2.8rem;
-    }
-
-    .message-card {
-        padding: 25px 20px;
-    }
-}
+:root{--pink:#f7a9c8;--deep:#a94e75;--soft:#fff0f6;--ink:#75465b;--cream:#fffafc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#ffeaf3;color:var(--ink);font-family:Quicksand,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 20%,#fff7fb 0 8%,transparent 30%),radial-gradient(circle at 85% 70%,#f8c5d9 0 5%,transparent 28%),linear-gradient(135deg,#ffe7f1,#fff3f8 50%,#fbd7e6)}
+button{font:inherit;cursor:pointer;border:0}.script{font-family:"Great Vibes",cursive;color:#a45478;font-weight:400}.serif{font-family:"DM Serif Display",serif}
+section{position:relative;padding:85px 20px;min-height:90vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wrap{width:min(980px,100%);margin:auto;text-align:center}.eyebrow{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:#b66c8b;font-weight:700}
+h1,h2,p{margin-top:0}h2{font-size:clamp(2.7rem,7vw,5rem);margin:8px 0 18px;line-height:1.05}.lead{max-width:590px;margin:0 auto 28px;line-height:1.9;font-size:.98rem}
+.decor{position:absolute;opacity:.65;pointer-events:none;font-size:clamp(22px,4vw,44px);animation:float 5s ease-in-out infinite}.d1{top:12%;left:8%}.d2{right:8%;top:22%;animation-delay:1s}.d3{bottom:12%;left:15%;animation-delay:2s}.d4{bottom:15%;right:13%;animation-delay:.5s}
+@keyframes float{50%{transform:translateY(-15px) rotate(8deg)}}@keyframes pulse{50%{transform:scale(1.06)}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+#opening{min-height:100svh;text-align:center}.intro{animation:rise 1.2s both}.intro h1{font-size:clamp(3rem,9vw,6.8rem);line-height:.9;margin:18px 0 12px}.gift{font-size:clamp(90px,17vw,150px);display:block;filter:drop-shadow(0 18px 12px #bd779755);animation:pulse 2s infinite;cursor:pointer;transition:.3s}.gift:hover{transform:translateY(-8px) rotate(-5deg)}.tap{display:inline-block;border:1px solid #d78eae;border-radius:40px;padding:11px 25px;color:#a65379;background:#fff9fc;box-shadow:0 8px 25px #d48eaa33;margin-top:12px;font-weight:700}.hint{font-size:.8rem;margin-top:12px;color:#b16b89}
+#main{display:none}.calendar-card{width:min(330px,90vw);margin:25px auto;background:#e96f9f;color:white;border-radius:24px;padding:23px 25px;box-shadow:0 18px 35px #c86d9550;transform:rotate(-2deg)}.month{font-family:"DM Serif Display";font-size:1.8rem}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:15px;font-size:.8rem}.days span{padding:5px 0}.today{background:#fff;color:#c34f81;border-radius:50%;font-weight:700;position:relative}.music{display:flex;align-items:center;gap:12px;max-width:340px;margin:28px auto 0;padding:10px 14px;background:#473b43;color:#fff;border-radius:12px;text-align:left;box-shadow:0 10px 25px #9c567244}.album{width:48px;height:48px;border-radius:7px;background:linear-gradient(135deg,#f6b5cd,#a65e7b);display:grid;place-items:center;font-size:22px}.music small{display:block;opacity:.7}.music button{margin-left:auto;background:#f7a8c6;color:#763c57;border-radius:50%;width:35px;height:35px}.spotify-wrap{width:min(420px,100%);margin:22px auto 0;border-radius:16px;overflow:hidden;box-shadow:0 12px 28px #9c567233}
+.spotify-fallback{width:min(420px,100%);margin:12px auto 0;padding:15px 16px;background:#fff8fb;border:1px solid #f1c6d8;border-radius:16px;box-shadow:0 8px 20px #9c56721a}
+.spotify-note{display:block;font-size:.82rem;line-height:1.6;color:#9d627c;margin-bottom:11px}
+.spotify-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 20px;border-radius:30px;background:#1DB954;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;box-shadow:0 6px 16px #1db95433}
+.spotify-link:hover{background:#169c46;color:#fff;transform:translateY(-1px)}
+
+.profile-section{background:linear-gradient(135deg,#f8dce8aa,#fff8fbcc)}.profile-card{max-width:570px;margin:auto;padding:34px 20px 28px;background:repeating-linear-gradient(45deg,#fff7fb 0 14px,#fbe5ef 14px 28px);border:1px solid #f5c5d9;border-radius:28px;box-shadow:0 20px 50px #c27b9930}.heart-frame{width:min(270px,70vw);aspect-ratio:1;margin:20px auto;clip-path:path("M 135 245 C 110 220 5 155 10 78 C 15 10 100 0 135 55 C 170 0 255 10 260 78 C 265 155 160 220 135 245 Z");background:linear-gradient(145deg,#e8a4bd,#fff1f7);padding:9px;filter:drop-shadow(0 12px 8px #a34d7433)}.heart-frame img{width:100%;height:100%;object-fit:cover;clip-path:inherit}.ribbon{font-size:2rem}.profile-card .script{font-size:3rem}
+.paper{width:min(610px,95%);margin:20px auto;background:#fffaf9;padding:42px 36px;border:1px solid #edc4d2;box-shadow:0 18px 45px #bd779933;position:relative;line-height:1.9;text-align:center}.paper:before,.paper:after{content:"✿";position:absolute;color:#e99ab8;font-size:2rem}.paper:before{top:8px;left:14px}.paper:after{bottom:8px;right:14px}.envelope{font-size:4rem;display:block;margin-bottom:8px}.paper p{font-family:"DM Serif Display",serif;font-size:1.08rem}
+#gallery{background:repeating-linear-gradient(90deg,#fffafd 0 38px,#f8c5d9 39px 41px,#fffafd 42px 78px)}.gallery-title{display:inline-block;background:#fff;border:2px solid #bd8b72;border-radius:20px;padding:17px 28px;box-shadow:0 8px 0 #e9c6d4;margin-bottom:35px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:760px;margin:auto}.photo{background:white;padding:9px 9px 28px;box-shadow:0 10px 22px #a45d7830;transform:rotate(var(--r));transition:.3s}.photo:hover{transform:rotate(0) translateY(-8px) scale(1.04);z-index:2}.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.photo span{display:block;font-family:"Great Vibes";font-size:1.4rem;margin-top:8px;color:#a75c7d}
+.message-card{max-width:540px;background:#fffdfd;border-radius:24px;padding:35px;margin:20px auto;box-shadow:0 18px 45px #c27b9930;line-height:1.9;text-align:left;border:1px solid #f2cbd9}.message-card .script{text-align:center;font-size:3rem;display:block}.closing-card{max-width:580px;margin:auto;padding:35px 25px;background:linear-gradient(145deg,#fff,#fce5ef);border:1px solid #eab6cb;border-radius:45% 45% 28px 28px;box-shadow:0 20px 45px #bd779933}.closing-card img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:8px solid white;box-shadow:0 8px 25px #bd779944}.closing-card h2{font-size:4rem;margin:12px}
+footer{text-align:center;padding:24px;color:#a96b86;font-size:.75rem}
+#main section{animation:rise .9s both}
+/* ===== Romantic aesthetic upgrade ===== */
+:root{--rose:#d86a97;--wine:#8a3b61;--gold:#d9a77a}
+body{background:#ffe4ee;color:#6a3a52}
+body:before{background:radial-gradient(circle at 12% 15%,#fff 0 4%,transparent 32%),radial-gradient(circle at 88% 30%,#ffd0e3 0 6%,transparent 30%),radial-gradient(circle at 50% 95%,#f6b6d0 0 8%,transparent 35%),linear-gradient(160deg,#ffe0ec,#fff5f9 45%,#f9cfe1)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#ffc2da 1px,transparent 1.5px);background-size:70px 70px,110px 110px;background-position:0 0,35px 45px;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.2}}
+.script{background:linear-gradient(90deg,#b8467a,#e58bb0,#c4608a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;padding:0 .1em}
+.eyebrow{color:var(--rose);display:flex;align-items:center;justify-content:center;gap:12px}
+.eyebrow:before,.eyebrow:after{content:"♡";font-size:.8rem;opacity:.7}
+.lead{font-style:italic;color:#7d4b64}
+.tap{background:linear-gradient(135deg,#f08bb3,#d86a97);color:#fff;border:0;box-shadow:0 10px 28px #d86a9766;letter-spacing:.08em;transition:.3s}
+.tap:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 34px #d86a9788}
+.gift{filter:drop-shadow(0 0 22px #ff9ec4aa) drop-shadow(0 18px 12px #bd779755)}
+.calendar-card{background:linear-gradient(145deg,#f282ad,#c9578a);border:2px solid #ffffff88;box-shadow:0 22px 45px #c8578a55,inset 0 0 25px #ffffff33}
+.today{box-shadow:0 0 0 3px #ffffff66,0 0 18px #fff;animation:pulse 1.8s infinite}
+.music,.spotify-wrap{box-shadow:0 14px 34px #c8578a44}
+.spotify-fallback{background:#fff;border-color:#f3bcd4;backdrop-filter:blur(6px)}
+.profile-card,.message-card,.paper,.closing-card{border:1px solid #ffffffcc;background-color:#ffffffd9;backdrop-filter:blur(8px);box-shadow:0 25px 60px #c8578a33,0 0 0 6px #ffffff66}
+.profile-card{background:linear-gradient(160deg,#fffafc,#ffe9f2)}
+.heart-frame{background:linear-gradient(145deg,#f08bb3,#ffd9e8,#d9a77a);animation:pulse 3s ease-in-out infinite}
+.paper{background:linear-gradient(#fffdfa,#fff4f6);border-radius:6px;border-top:5px solid #f08bb3}
+.paper p{color:#7a4560}
+.gallery-title{border-color:#e9a7c3;color:var(--wine);box-shadow:0 8px 0 #f7cfe0,0 18px 30px #c8578a33}
+#gallery{background:linear-gradient(180deg,#fff3f8,#ffe1ed 50%,#fff3f8)}
+.photo{border-radius:4px;box-shadow:0 14px 30px #a45d7845}
+.photo img{filter:saturate(1.08) contrast(1.02)}
+.photo:hover{box-shadow:0 22px 40px #c8578a66}
+.closing-card{background:linear-gradient(160deg,#fff,#ffe3ee)}
+.closing-card img{border:6px solid #fff;box-shadow:0 0 0 3px #f3a8c6,0 12px 30px #bd779955}
+.decor{opacity:.75;filter:drop-shadow(0 4px 6px #d86a9755)}
+.fall{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#f08bb3;animation:fall linear forwards;user-select:none}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg);opacity:.2}}
+footer{font-family:"Great Vibes",cursive;font-size:1.3rem;color:#b8467a}
+/* ===== Elegant palette: rose gold & burgundy ===== */
+:root{--rg:#c9917f;--rg-light:#f1d4c8;--rg-deep:#b76e79;--burg:#6d1a36;--burg-soft:#8c2a4a;--blush:#fbeee9}
+body{background:#f6e3dc;color:#5a2a3a}
+body:before{background:radial-gradient(circle at 12% 15%,#fff8f4 0 4%,transparent 32%),radial-gradient(circle at 88% 30%,#f0cbbd 0 6%,transparent 30%),radial-gradient(circle at 50% 95%,#d9a3a0 0 8%,transparent 38%),linear-gradient(160deg,#f7e4dc,#fdf3ee 45%,#ecc8c0)}
+body:after{background-image:radial-gradient(#fff4ec 1.2px,transparent 1.6px),radial-gradient(#e0b08f 1px,transparent 1.5px)}
+.script{background:linear-gradient(90deg,#6d1a36,#b76e79 50%,#8c2a4a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{color:var(--burg-soft)}
+.eyebrow:before,.eyebrow:after{color:var(--rg)}
+.lead,.paper p{color:#6a3345}
+.tap{background:linear-gradient(135deg,#8c2a4a,#6d1a36);color:#f8e1d6;border:1px solid #d9a98f;box-shadow:0 10px 28px #6d1a3655}
+.tap:hover{box-shadow:0 14px 34px #6d1a3677}
+.hint{color:#a05a6c}
+.gift{filter:drop-shadow(0 0 22px #e0b08faa) drop-shadow(0 18px 12px #6d1a3644)}
+.calendar-card{background:linear-gradient(145deg,#8c2a4a,#5e1530);color:#f8e1d6;border:2px solid #d9a98f88;box-shadow:0 22px 45px #6d1a3655,inset 0 0 25px #e0b08f22}
+.today{background:linear-gradient(135deg,#f1d4c8,#d9a98f);color:#6d1a36;box-shadow:0 0 0 3px #f1d4c866,0 0 18px #e0b08f}
+.spotify-fallback{background:#fffaf7;border-color:#e6c3b4}
+.spotify-note{color:#8c4a5c}
+.profile-section{background:linear-gradient(135deg,#f3d9d0aa,#fff8f4cc)}
+.profile-card{background:linear-gradient(160deg,#fffaf7,#f8e3db);border-color:#e6c3b4;box-shadow:0 25px 60px #6d1a3633,0 0 0 6px #ffffff66}
+.heart-frame{background:linear-gradient(145deg,#b76e79,#f1d4c8,#d9a98f);filter:drop-shadow(0 12px 8px #6d1a3640)}
+.paper{background:linear-gradient(#fffdfa,#fbefe9);border-top:5px solid var(--rg-deep);border-color:#e6c3b4;box-shadow:0 25px 60px #6d1a3633,0 0 0 6px #ffffff66}
+.paper:before,.paper:after{color:var(--rg)}
+.paper p strong{color:var(--burg)}
+.paper p[style*="Great Vibes"]{color:var(--burg-soft)!important}
+.gallery-title{border-color:var(--rg);color:var(--burg);box-shadow:0 8px 0 #ecd0c4,0 18px 30px #6d1a3633}
+#gallery{background:linear-gradient(180deg,#fdf3ee,#f1d4c8 50%,#fdf3ee)}
+.photo{box-shadow:0 14px 30px #6d1a3640}
+.photo span{color:var(--burg-soft);-webkit-text-fill-color:currentColor}
+.photo:hover{box-shadow:0 22px 40px #6d1a3666}
+.message-card{border-color:#e6c3b4;box-shadow:0 25px 60px #6d1a3633,0 0 0 6px #ffffff66}
+.closing-card{background:linear-gradient(160deg,#fff,#f6ddd3);border-color:#d9a98f}
+.closing-card img{box-shadow:0 0 0 3px var(--rg),0 12px 30px #6d1a3655}
+.decor{filter:drop-shadow(0 4px 6px #6d1a3640)}
+.fall{color:var(--rg-deep)}
+footer{color:var(--burg)}
+@media(max-width:650px){section{padding:65px 16px;min-height:auto}.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.paper{padding:34px 22px}.profile-card{padding:25px 12px}.calendar-card{padding:20px}.decor{opacity:.4}}
 </style>
 </head>
-
 <body>
-
-<!-- OPENING -->
 <section id="opening">
-
-    <span class="decor d1">🌸</span>
-    <span class="decor d2">♡</span>
-    <span class="decor d3">✿</span>
-    <span class="decor d4">🦋</span>
-
-    <div class="intro">
-
-        <div class="eyebrow">a little surprise for you</div>
-
-        <h1 class="script">
-            Happy Birthday<br>
-            <span style="font-size:.68em">Pretty Girl</span>
-        </h1>
-
-        <div class="gift" id="openGift"
-             role="button" tabindex="0"
-             aria-label="Open birthday gift">
-            🎁
-        </div>
-
-        <button class="tap" onclick="openSurprise()">
-            Tap to open
-        </button>
-
-        <div class="hint">made with love, just for you ♡</div>
-
-    </div>
+ <span class="decor d1">🌸</span><span class="decor d2">♡</span><span class="decor d3">✿</span><span class="decor d4">🦋</span>
+ <div class="intro">
+  <div class="eyebrow">a little surprise for you</div>
+  <h1 class="script">Happy Birthday<br><span style="font-size:.68em">Pretty Girl</span></h1>
+  <div class="gift" id="openGift" role="button" aria-label="Open birthday gift">🎁</div>
+  <button class="tap" onclick="openSurprise()">Tap to open</button>
+  <div class="hint">made with love, just for you ♡</div>
+ </div>
 </section>
-
-
-<!-- MAIN CONTENT -->
 <div id="main">
-
-    <!-- BIRTHDAY -->
-    <section id="birthday">
-
-        <span class="decor d1">🌷</span>
-        <span class="decor d2">✨</span>
-
-        <div class="wrap">
-
-            <div class="eyebrow">today is all about you</div>
-
-            <h2 class="script">December's Day</h2>
-
-            <p class="lead">
-                Hari yang spesial untuk seseorang yang juga spesial.
-                Semoga hari ini dipenuhi hal-hal indah, tawa, dan cinta.
-            </p>
-
-            <div class="calendar-card">
-
-                <div class="month">December ♡</div>
-
-                <div class="days">
-                    <span>S</span><span>M</span><span>T</span>
-                    <span>W</span><span>T</span><span>F</span>
-                    <span>S</span>
-
-                    <span></span><span></span><span>1</span>
-                    <span>2</span><span>3</span><span>4</span>
-                    <span class="today">5</span>
-
-                    <span>6</span><span>7</span><span>8</span>
-                    <span>9</span><span>10</span><span>11</span>
-                    <span>12</span>
-
-                    <span>13</span><span>14</span><span>15</span>
-                    <span>16</span><span>17</span><span>18</span>
-                    <span>19</span>
-
-                    <span>20</span><span>21</span><span>22</span>
-                    <span>23</span><span>24</span><span>25</span>
-                    <span>26</span>
-
-                    <span>27</span><span>28</span><span>29</span>
-                    <span>30</span><span>31</span>
-                </div>
-
-            </div>
-
-            <div class="eyebrow">nyalakan musiknya dulu yuk!</div>
-
-            <!-- SPOTIFY PLAYER -->
-            <div class="spotify-wrap">
+<section id="birthday">
+ <span class="decor d1">🌷</span><span class="decor d2">✨</span>
+ <div class="wrap">
+  <div class="eyebrow">today is all about you</div><h2 class="script">December's Day</h2>
+  <p class="lead">Hari yang spesial untuk seseorang yang juga spesial. Semoga hari ini dipenuhi hal-hal indah, tawa, dan cinta.</p>
+  <div class="calendar-card"><div class="month">December ♡</div><div class="days">
+   <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+   <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="today">5</span>
+   <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+   <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+   <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+   <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+  </div></div>
+  <div class="eyebrow">nyalakan musiknya dulu yuk!</div>
+  <div class="spotify-wrap">
    <iframe
     id="spotifyPlayer"
     style="border-radius:16px;display:block"
@@ -636,264 +142,135 @@ footer {
    </a>
   </div>
  </div>
-
-        </div>
-    </section>
-
-
-    <!-- PROFILE -->
-    <section class="profile-section" id="pretty">
-
-        <span class="decor d1">🌼</span>
-        <span class="decor d2">⭐</span>
-
-        <div class="wrap">
-
-            <div class="profile-card">
-
-                <div class="script">Pretty Girl</div>
-
-                <div class="heart-frame">
-                    <img src="1.jpeg" alt="Foto spesial">
-                </div>
-
-                <div class="ribbon">🎀</div>
-
-                <p class="lead">
-                    Today is your day. Semoga hari ini dipenuhi
-                    senyum, hal-hal baik, dan kenangan yang
-                    selalu ingin kamu simpan.
-                </p>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- LETTER -->
-    <section id="letter">
-
-        <span class="decor d1">🐻</span>
-        <span class="decor d2">🌸</span>
-
-        <div class="wrap">
-
-            <div class="eyebrow">a letter from my heart</div>
-
-            <h2 class="script">Letter for you</h2>
-
-            <div class="paper">
-
-                <span class="envelope">💌</span>
-
-                <p>
-                    <strong>Happy Birthday, Beautiful Girl!</strong>
-                </p>
-
-                <p>
-                    happy birthday cantikkuu semoga tuhan selalu memberikan Kesehatan buat sayangg, diberikan rezeki yang lancar dan berlimpah, dan dipermudah semua jalan yang ingin kamu capai di tahun ini.
-                </p>
-
-                <p>
-                    Thank you for being there for me in everything, sharing stories, creating many memories, and also creating new stories in our lives and making them beautiful memories.
-I hope we can stay together even though there will be many obstacles that we have to overcome as individuals who are always growing together. I am grateful for your presence in my life that makes my days more enjoyable, I hope that we will always create beautiful memories in the future.
-Dan aku harap ini sebagai pengingat
-kalau aku pernah ada dalam hidup kamu.
-                </p>
-                <p>
-                    I love you always. ❤️
-                </p> 
-
-                <p style="font-family:'Great Vibes';font-size:2rem;color:#b66b8c">
-                    With love ♡
-                </p>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- GALLERY -->
-    <section id="gallery">
-
-        <div class="wrap">
-
-            <div class="gallery-title">
-
-                <div style="font-size:1.8rem">🐻</div>
-
-                <strong>
-                    Kumpulan foto my<br>
-                    beautiful girl
-                </strong>
-
-            </div>
-
-            <div class="gallery">
-
-                <div class="photo" style="--r:-3deg">
-                    <img src="1.jpeg" alt="Foto 1">
-                    <span>sweet memory</span>
-                </div>
-
-                <div class="photo" style="--r:2deg">
-                    <img src="2.jpeg" alt="Foto 2">
-                    <span>pretty smile</span>
-                </div>
-
-                <div class="photo" style="--r:3deg">
-                    <img src="3.jpeg" alt="Foto 3">
-                    <span>lovely you</span>
-                </div>
-
-                <div class="photo" style="--r:-2deg">
-                    <img src="4.jpeg" alt="Foto 4">
-                    <span>beautiful soul</span>
-                </div>
-
-                <div class="photo" style="--r:2deg">
-                    <img src="5.jpeg" alt="Foto 5">
-                    <span>favorite day</span>
-                </div>
-
-                <div class="photo" style="--r:-3deg">
-                    <img src="6.jpeg" alt="Foto 6">
-                    <span>always shine</span>
-                </div>
-
-                <div class="photo" style="--r:2deg">
-                    <img src="7.jpeg" alt="Foto 7">
-                    <span>precious moment</span>
-                </div>
-
-                <div class="photo" style="--r:-2deg">
-                    <img src="8.jpeg" alt="Foto 8">
-                    <span>my favorite</span>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- MESSAGE -->
-    <section id="just">
-
-        <span class="decor d1">🍰</span>
-        <span class="decor d2">🦋</span>
-
-        <div class="wrap">
-
-            <h2 class="script">Just for you</h2>
-
-            <div class="message-card">
-
-                <span class="script">A little wish ♡</span>
-
-                Kalau ada satu hal yang pengen aku sampaikan
-                hari ini, itu cuma... semoga sayang tetap menjadi ira apa adanya dan selalu positif thinking dalam segala hal, terimakasih sayang sudah menjadi cerita dalam hidupku.
-
-                <p style="text-align:center;margin:24px 0 0">
-                    Wishing you endless happiness,<br>
-                    beautiful memories, and all the good things
-                    life has to offer.
-                </p>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- CLOSING -->
-    <section id="closing">
-
-        <span class="decor d1">🌹</span>
-        <span class="decor d2">♡</span>
-
-        <div class="wrap">
-
-            <div class="closing-card">
-
-                <div class="script" style="font-size:3.5rem">
-                    Closing
-                </div>
-
-                <img src="8.jpeg" alt="Birthday girl">
-
-                <h2 class="script">
-                    That's all for this little surprise
-                </h2>
-
-                <p class="lead">
-                    Semoga kebahagiaan kecil ini bisa menemani
-                    harimu. Tetap jadi pribadi yang hangat,
-                    kuat, dan penuh cahaya. Happy birthday,
-                    pretty girl! ♡
-                </p>
-
-                <div style="font-size:2rem">
-                    🌷 🎀 🌷
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <footer>
-        Made with ♡ especially for you
-    </footer>
-
+</section>
+<section class="profile-section" id="pretty">
+ <span class="decor d1">🌼</span><span class="decor d2">⭐</span>
+ <div class="wrap"><div class="profile-card">
+  <div class="script">Pretty Girl</div>
+  <div class="heart-frame"><img src="1.jpeg" alt="Foto spesial"></div>
+  <div class="ribbon">🎀</div>
+  <p class="lead">Today is your day. Semoga hari ini dipenuhi senyum, hal-hal baik, dan kenangan yang selalu ingin kamu simpan.</p>
+ </div></div>
+</section>
+<section id="letter">
+ <span class="decor d1">🐻</span><span class="decor d2">🌸</span>
+ <div class="wrap"><div class="eyebrow">a letter from my heart</div><h2 class="script">Letter for you</h2>
+  <div class="paper"><span class="envelope">💌</span><p><strong>Happy Birthday, Beautiful Girl!</strong></p>
+   <p>happy birthday cantikkuu semoga tuhan selalu memberikan Kesehatan buat sayangg, diberikan rezeki yang lancar dan berlimpah, dan dipermudah semua jalan yang ingin kamu capai di tahun ini.
+</p>
+   <p>Thank you for being there for me in everything, sharing stories, creating many memories, and also creating new stories in our lives and making them beautiful memories. I hope we can stay together even though there will be many obstacles that we have to overcome as individuals who are always growing together. I am grateful for your presence in my life that makes my days more enjoyable, I hope that we will always create beautiful memories in the future. Dan aku harap ini sebagai pengingat kalau aku pernah ada dalam hidup kamu.
+</p>
+<p>I love you always. ❤️</p>
+   <p style="font-family:'Great Vibes';font-size:2rem;color:#b66b8c">With love ♡</p>
+  </div>
+ </div>
+</section>
+<section id="gallery">
+ <div class="wrap"><div class="gallery-title"><div style="font-size:1.8rem">🐻</div><strong>Kumpulan foto my<br>beautiful girl</strong></div>
+  <div class="gallery">
+   <div class="photo" style="--r:-3deg"><img src="2.jpeg"><span>sweet memory</span></div>
+   <div class="photo" style="--r:2deg"><img src="3.jpeg"><span>pretty smile</span></div>
+   <div class="photo" style="--r:3deg"><img src="4.jpeg"><span>lovely you</span></div>
+   <div class="photo" style="--r:-2deg"><img src="5.jpeg"><span>beautiful soul</span></div>
+   <div class="photo" style="--r:2deg"><img src="6.jpeg"><span>favorite day</span></div>
+   <div class="photo" style="--r:-3deg"><img src="7.jpeg"><span>always shine</span></div>
+  </div>
+ </div>
+</section>
+<section id="just">
+ <span class="decor d1">🍰</span><span class="decor d2">🦋</span>
+ <div class="wrap"><h2 class="script">Just for you</h2><div class="message-card">
+  <span class="script">A little wish ♡</span>
+  Kalau ada satu hal yang pengen aku sampaikan hari ini, semoga sayang tetap menjadi ira apa adanya dan selalu positif thinking dalam segala hal, terimakasih sayang sudah menjadi cerita dalam hidupku.
+
+  <p style="text-align:center;margin:24px 0 0">Wishing you endless happiness,<br>beautiful memories, and all the good things life has to offer.</p>
+ </div></div>
+</section>
+<section id="closing">
+ <span class="decor d1">🌹</span><span class="decor d2">♡</span>
+ <div class="wrap"><div class="closing-card"><div class="script" style="font-size:3.5rem">Closing</div>
+  <img src="1.jpeg" alt="Birthday girl">
+  <h2 class="script">That's all for this little surprise</h2>
+  <p class="lead">Semoga kebahagiaan kecil ini bisa menemani harimu. Tetap jadi pribadi yang hangat, kuat, dan penuh cahaya. Happy birthday, pretty girl! ♡</p>
+  <div style="font-size:2rem">🌷 🎀 🌷</div>
+ </div></div>
+</section>
+<footer>Made with ♡ especially for you</footer>
 </div>
-
-
 <script>
-
-// Fungsi membuka hadiah
-function openSurprise() {
-
-    const gift = document.getElementById("openGift");
-
-    if (gift.dataset.opened === "true") return;
-    gift.dataset.opened = "true";
-
-    gift.style.transform = "scale(1.35) rotate(12deg)";
-    gift.style.opacity = "0";
-
-    setTimeout(() => {
-
-        document.getElementById("opening").style.display = "none";
-
-        document.getElementById("main").style.display = "block";
-
-        window.scrollTo(0, 0);
-
-    }, 450);
-
+function openSurprise(){
+ const gift=document.getElementById('openGift');
+ gift.style.transform='scale(1.35) rotate(12deg)';
+ gift.style.opacity='0';
+ setTimeout(()=>{
+  document.getElementById('opening').style.display='none';
+  document.getElementById('main').style.display='block';
+  window.scrollTo(0,0);
+  // Muat Spotify setelah bagian utama terlihat agar iframe tidak tertahan saat parent tersembunyi.
+  const player=document.getElementById('spotifyPlayer');
+  if(player && !player.src) player.src=player.dataset.src;
+ },450);
 }
-
-// Klik pada hadiah
-document.getElementById("openGift").addEventListener(
-    "click",
-    openSurprise
-);
-
-// Dukungan tombol Enter dan Space untuk membuka hadiah
-document.getElementById("openGift").addEventListener(
-    "keydown",
-    function(event) {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openSurprise();
-        }
-    }
-);
+document.getElementById('openGift').addEventListener('click',openSurprise);
+// Hati & kelopak berjatuhan
+(function(){
+ const items=['♡','❀','✿','♥','🌸'];
+ setInterval(()=>{
+  const e=document.createElement('span');
+  e.className='fall';
+  e.textContent=items[Math.floor(Math.random()*items.length)];
+  e.style.left=Math.random()*100+'vw';
+  e.style.fontSize=(12+Math.random()*18)+'px';
+  e.style.opacity=.4+Math.random()*.5;
+  e.style.setProperty('--dx',(Math.random()*160-80)+'px');
+  e.style.animationDuration=(7+Math.random()*6)+'s';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),14000);
+ },700);
+})();
+// Efek typewriter untuk surat
+(function(){
+ const paper=document.querySelector('#letter .paper');
+ if(!paper) return;
+ const nodes=[];
+ const walker=document.createTreeWalker(paper,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('p')&&n.textContent.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+ while(walker.nextNode()) nodes.push(walker.currentNode);
+ const texts=nodes.map(n=>n.textContent);
+ // kunci tinggi kertas agar layout tidak melompat
+ let locked=false;
+ function lock(){ if(!locked){paper.style.minHeight=paper.offsetHeight+'px';locked=true;} }
+ function prepare(){ lock(); nodes.forEach(n=>n.textContent=''); }
+ const caret=document.createElement('span');
+ caret.textContent='|';
+ caret.style.cssText='color:#b76e79;margin-left:1px;animation:blink 0.8s steps(1) infinite';
+ const st=document.createElement('style');
+ st.textContent='@keyframes blink{50%{opacity:0}}';
+ document.head.appendChild(st);
+ let started=false;
+ function type(){
+  if(started) return; started=true;
+  let i=0;
+  (function nextNode(){
+   if(i>=nodes.length){caret.remove();return;}
+   const node=nodes[i], full=texts[i]; let c=0;
+   node.parentNode.insertBefore(caret,node.nextSibling);
+   (function tick(){
+    node.textContent=full.slice(0,++c);
+    if(c<full.length){
+     const ch=full[c-1];
+     const delay=/[.!?]/.test(ch)?650:/[,;:]/.test(ch)?380:/♡/.test(ch)?500:70+Math.random()*50;
+     setTimeout(tick,delay);
+    } else {i++;setTimeout(nextNode,900);}
+   })();
+  })();
+ }
+ // tampilkan teks lengkap dulu; ketik saat surat terlihat di layar
+ const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting && !started){ io.disconnect(); prepare(); type(); } });
+ },{threshold:.4});
+ const mainEl=document.getElementById('main');
+ const wait=setInterval(()=>{ if(getComputedStyle(mainEl).display!=='none'){ clearInterval(wait); io.observe(paper); } },300);
+})();
 
 </script>
-
-</body>
-</html>
+</body></html>
